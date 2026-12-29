@@ -1,3 +1,16 @@
+<img width="1366" height="617" alt="Screenshot (555)" src="https://github.com/user-attachments/assets/4edad0d2-b457-4b93-9d37-4dc20176b119" />
+
+
+<img width="1366" height="631" alt="Screenshot (556)" src="https://github.com/user-attachments/assets/2cdfac48-b016-443c-a915-9a662f1ad43a" />
+
+
+<img width="1366" height="616" alt="Screenshot (558)" src="https://github.com/user-attachments/assets/ec560d43-38cb-497d-ad94-25555f6e19f7" />
+
+
+
+<img width="1366" height="607" alt="Screenshot (560)" src="https://github.com/user-attachments/assets/92244c8c-e172-4ea0-9d57-f23468ac82c7" />
+
+
 # SitePulse SEO — Custom Full-Stack SEO Tool
 
 A complete, modular, API-first **Custom SEO Tool** built with full-stack software architecture, featuring a technical & on-page SEO auditing engine, keyword tracker, project manager, meta/schema generator, robots.txt tester, interactive dashboard, **PHP 8+ SDK/bridge**, and a **WordPress Connector plugin**.
