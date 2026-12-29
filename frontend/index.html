@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SitePulse SEO — Custom Full-Stack SEO Platform</title>
+  <meta name="description" content="Audit web pages, track target keywords, validate structured data, and sync SEO health with WordPress and PHP applications.">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">SP</div>
+        <div>
+          <div class="brand-name">SitePulse SEO</div>
+          <div class="brand-sub">Audit &amp; API Platform</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          Overview
+        </button>
+        <button class="nav-item" data-view="audit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="m8 11 2 2 4-4"/></svg>
+          SEO Auditor
+        </button>
+        <button class="nav-item" data-view="projects">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+          Projects
+        </button>
+        <button class="nav-item" data-view="keywords">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+          Keywords
+        </button>
+        <button class="nav-item" data-view="tools">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          SEO Tools
+        </button>
+        <button class="nav-item" data-view="integrations">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4"/><path d="M12 18v4"/><path d="m4.93 4.93 2.83 2.83"/><path d="m16.24 16.24 2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><circle cx="12" cy="12" r="3"/></svg>
+          Integrations &amp; API
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="/docs" target="_blank" rel="noopener" class="doc-link">API Docs (Swagger) ↗</a>
+        <div class="status-pill"><span class="dot"></span> API Connected</div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+        <div>
+          <h1 id="pageTitle">Overview</h1>
+          <p class="page-subtitle" id="pageSubtitle">Monitor technical SEO health, keyword movement, and WordPress API syncs.</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-primary" data-jump="audit">+ New SEO Audit</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Toast Notification -->
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+        <!-- ========== VIEW: OVERVIEW ========== -->
+        <section id="view-dashboard" class="view active">
+          <div class="kpi-grid" id="kpiGrid"></div>
+
+          <div class="two-col">
+            <div class="card">
+              <div class="card-header">
+                <h2>SEO Score Trend</h2>
+                <span class="muted">Last 12 audits</span>
+              </div>
+              <div id="trendChart" class="chart-box"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2>Recurring Issues</h2>
+                <span class="muted">Priority backlog</span>
+              </div>
+              <div id="topIssuesList" class="stack-sm"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Recent Audits</h2>
+              <button class="btn btn-ghost btn-sm" data-jump="audit">Run new audit</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Page</th>
+                    <th>Keyword</th>
+                    <th>Source</th>
+                    <th>Score</th>
+                    <th>Issues</th>
+                    <th>Date</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="recentAuditsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== VIEW: SEO AUDITOR ========== -->
+        <section id="view-audit" class="view">
+          <div class="card">
+            <div class="card-header">
+              <h2>Run Technical &amp; On-Page SEO Audit</h2>
+              <div class="segmented" role="tablist" aria-label="Audit mode">
+                <button class="seg-btn active" data-mode="url">Live URL</button>
+                <button class="seg-btn" data-mode="html">Paste HTML</button>
+                <button class="seg-btn" data-mode="sample">Load Sample</button>
+              </div>
+            </div>
+
+            <form id="auditForm" class="form-grid">
+              <div class="field span-2" id="fieldUrl">
+                <label for="auditUrl">Target URL</label>
+                <input id="auditUrl" type="text" placeholder="https://example.com/landing-page">
+              </div>
+
+              <div class="field" id="fieldKeyword">
+                <label for="auditKeyword">Focus Keyword (optional)</label>
+                <input id="auditKeyword" type="text" placeholder="e.g., custom seo tool">
+              </div>
+
+              <div class="field" id="fieldProject">
+                <label for="auditProject">Assign to Project</label>
+                <select id="auditProject"><option value="">No project</option></select>
+              </div>
+
+              <div class="field span-2 hidden" id="fieldSample">
+                <label for="auditSample">Sample Page Preset</label>
+                <select id="auditSample">
+                  <option value="optimized">Optimized Landing Page (High Score)</option>
+                  <option value="moderate">Blog Guide (Moderate Issues)</option>
+                  <option value="needs_work">Unoptimized Page (Critical Issues)</option>
+                </select>
+              </div>
+
+              <div class="field span-2 hidden" id="fieldHtml">
+                <label for="auditHtml">Raw HTML Markup</label>
+                <textarea id="auditHtml" rows="8" placeholder="Paste full HTML document (<!DOCTYPE html>...)"></textarea>
+              </div>
+
+              <div class="form-actions span-2">
+                <button type="submit" class="btn btn-primary" id="runAuditBtn">Analyze Page</button>
+                <span class="muted">SSRF-protected crawler · robots.txt &amp; sitemap probe · instant HTML/CSV/JSON export</span>
+              </div>
+            </form>
+          </div>
+
+          <!-- Audit Report Output -->
+          <div id="auditReportContainer" class="hidden"></div>
+        </section>
+
+        <!-- ========== VIEW: PROJECTS ========== -->
+        <section id="view-projects" class="view">
+          <div class="card">
+            <div class="card-header">
+              <h2>Add Client / Site Project</h2>
+            </div>
+            <form id="projectForm" class="form-grid">
+              <div class="field">
+                <label for="projName">Project Name</label>
+                <input id="projName" type="text" required placeholder="Acme SaaS Marketing">
+              </div>
+              <div class="field">
+                <label for="projDomain">Domain URL</label>
+                <input id="projDomain" type="text" required placeholder="https://acme.example">
+              </div>
+              <div class="field">
+                <label for="projKeyword">Primary Keyword</label>
+                <input id="projKeyword" type="text" placeholder="workflow automation">
+              </div>
+              <div class="field">
+                <label for="projNotes">Notes</label>
+                <input id="projNotes" type="text" placeholder="WordPress blog + marketing site">
+              </div>
+              <div class="form-actions span-2">
+                <button type="submit" class="btn btn-primary">Create Project</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="projects-grid" id="projectsGrid"></div>
+        </section>
+
+        <!-- ========== VIEW: KEYWORDS ========== -->
+        <section id="view-keywords" class="view">
+          <div class="card">
+            <div class="card-header">
+              <h2>Track Keyword</h2>
+            </div>
+            <form id="keywordForm" class="form-grid kw-grid">
+              <div class="field">
+                <label for="kwText">Keyword</label>
+                <input id="kwText" type="text" required placeholder="custom seo audit software">
+              </div>
+              <div class="field">
+                <label for="kwUrl">Target URL</label>
+                <input id="kwUrl" type="text" placeholder="https://example.com/seo-audit">
+              </div>
+              <div class="field">
+                <label for="kwProject">Project</label>
+                <select id="kwProject"><option value="">All / Unassigned</option></select>
+              </div>
+              <div class="field">
+                <label for="kwRank">Rank #</label>
+                <input id="kwRank" type="number" min="1" max="200" placeholder="12">
+              </div>
+              <div class="field">
+                <label for="kwPrevRank">Prev #</label>
+                <input id="kwPrevRank" type="number" min="1" max="200" placeholder="18">
+              </div>
+              <div class="field">
+                <label for="kwVol">Monthly Vol.</label>
+                <input id="kwVol" type="number" min="0" value="500">
+              </div>
+              <div class="field">
+                <label for="kwDiff">Difficulty (0–100)</label>
+                <input id="kwDiff" type="number" min="0" max="100" value="35">
+              </div>
+              <div class="field">
+                <label for="kwIntent">Intent</label>
+                <select id="kwIntent">
+                  <option value="informational">Informational</option>
+                  <option value="commercial">Commercial</option>
+                  <option value="transactional">Transactional</option>
+                  <option value="navigational">Navigational</option>
+                </select>
+              </div>
+              <div class="form-actions span-2">
+                <button type="submit" class="btn btn-primary">Add Keyword</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Tracked Keywords</h2>
+              <select id="kwFilterProject" class="inline-select">
+                <option value="">All projects</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Keyword</th>
+                    <th>Project</th>
+                    <th>Rank</th>
+                    <th>Change</th>
+                    <th>Volume</th>
+                    <th>Difficulty</th>
+                    <th>Intent</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="keywordsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== VIEW: SEO TOOLS ========== -->
+        <section id="view-tools" class="view">
+          <div class="two-col">
+            <div class="card">
+              <div class="card-header">
+                <h2>Meta Tag &amp; JSON-LD Generator</h2>
+              </div>
+              <form id="metaGenForm" class="stack-md">
+                <div class="field">
+                  <label for="mgTitle">Page Title <span class="char-count" id="mgTitleCount">0 / 60</span></label>
+                  <input id="mgTitle" type="text" required value="Custom SEO Tool for Full-Stack Teams | SitePulse">
+                </div>
+                <div class="field">
+                  <label for="mgDesc">Meta Description <span class="char-count" id="mgDescCount">0 / 160</span></label>
+                  <textarea id="mgDesc" rows="3">Audit pages, validate structured data, track target keywords, and connect WordPress via our REST API.</textarea>
+                </div>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="mgUrl">Page URL</label>
+                    <input id="mgUrl" type="text" value="https://northstarstudio.example/">
+                  </div>
+                  <div class="field">
+                    <label for="mgSchema">Schema Type</label>
+                    <select id="mgSchema">
+                      <option value="WebPage">WebPage</option>
+                      <option value="SoftwareApplication">SoftwareApplication</option>
+                      <option value="Article">Article</option>
+                      <option value="Organization">Organization</option>
+                      <option value="LocalBusiness">LocalBusiness</option>
+                      <option value="Product">Product</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="mgSite">Site / Brand Name</label>
+                    <input id="mgSite" type="text" value="SitePulse SEO">
+                  </div>
+                  <div class="field">
+                    <label for="mgImage">OG Image URL</label>
+                    <input id="mgImage" type="text" placeholder="https://example.com/og-cover.png">
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Generate Tags &amp; Schema</button>
+              </form>
+
+              <div class="serp-preview" id="mgSerpPreview" style="margin-top:16px"></div>
+
+              <div id="mgOutputWrap" class="hidden" style="margin-top:16px">
+                <div class="code-header">
+                  <span>Ready-to-paste &lt;head&gt; Snippet</span>
+                  <button class="btn btn-ghost btn-sm" id="copyMetaSnippet">Copy</button>
+                </div>
+                <pre class="code-block" id="mgOutput"></pre>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2>robots.txt Rule Tester</h2>
+              </div>
+              <form id="robotsForm" class="stack-md">
+                <div class="field">
+                  <label for="rbContent">robots.txt Contents</label>
+                  <textarea id="rbContent" rows="9">User-agent: *
+Disallow: /wp-admin/
+Disallow: /private/
+Allow: /wp-admin/admin-ajax.php
+
+Sitemap: https://northstarstudio.example/sitemap.xml</textarea>
+                </div>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="rbAgent">User-Agent</label>
+                    <input id="rbAgent" type="text" value="Googlebot">
+                  </div>
+                  <div class="field">
+                    <label for="rbPath">Test Path</label>
+                    <input id="rbPath" type="text" value="/wp-admin/post.php">
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Test Crawl Access</button>
+              </form>
+              <div id="rbResult" class="hidden" style="margin-top:16px"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== VIEW: INTEGRATIONS & API ========== -->
+        <section id="view-integrations" class="view">
+          <div class="integrations-grid" id="integrationsGrid"></div>
+
+          <div class="two-col" style="margin-top:20px">
+            <div class="card">
+              <div class="card-header">
+                <h2>API Keys (PHP &amp; WordPress Auth)</h2>
+              </div>
+              <form id="apiKeyForm" class="inline-form">
+                <input id="apiKeyName" type="text" required placeholder="e.g., WordPress Production Site">
+                <button type="submit" class="btn btn-primary">Generate Key</button>
+              </form>
+              <div id="newKeyBanner" class="secret-banner hidden"></div>
+              <div class="table-wrap" style="margin-top:12px">
+                <table>
+                  <thead>
+                    <tr><th>Name</th><th>Prefix</th><th>Last Used</th><th></th></tr>
+                  </thead>
+                  <tbody id="apiKeysBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2>PHP SDK &amp; WordPress Quickstart</h2>
+              </div>
+              <p class="muted" style="margin-top:0">Drop <code>php/SitePulseClient.php</code> into any PHP 8+ app or activate <code>wordpress-plugin/sitepulse-seo</code> to score posts right inside wp-admin.</p>
+              <pre class="code-block">&lt;?php
+require_once 'php/SitePulseClient.php';
+
+$client = new \SitePulse\SeoClient('http://127.0.0.1:8000', 'sp_your_api_key');
+$audit  = $client->auditHtml($html, 'https://mysite.com/post', 'seo plugin');
+echo "Score: " . $audit['report']['scores']['overall'] . "/100\n";</pre>
+              <pre class="code-block" style="margin-top:10px">curl -X POST http://127.0.0.1:8000/api/v1/wordpress/sync \
+  -H "Content-Type: application/json" \
+  -H "X-API-Key: sp_your_api_key" \
+  -d '{"post_id":42,"url":"https://mysite.com/hello","html":"&lt;h1&gt;Hello&lt;/h1&gt;","target_keyword":"hello"}'</pre>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
